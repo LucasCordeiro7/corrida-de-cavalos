@@ -118,11 +118,32 @@ function sortearvolta() {
 
 // função para calcular o tempo total de cada cavalo e liberar o botão do pódio
 function volta() {
+  listacavalos = [];
+  primeiro = null;
+  segundo = null;
+  terceiro = null;
   let qtdvoltas = ipt_voltas.value;
   let quantidade = sel.value;
   let mensagem = "";
   let nomesDigitados = ipt_nome.value.split(",");
+  let form = document.getElementById("form");
+  let corrida = document.getElementById("corrida");
+  let content = document.querySelector(".content");
 
+  if (nomesDigitados.length != quantidade) {
+    alert(`Adicione ${quantidade} cavalos para avançar!`);
+    return;
+  }
+   form.style.opacity = "0";
+
+  setTimeout(() => {
+    form.style.display = "none";
+    corrida.style.display = "block";
+    content.style.background = "transparent";
+    content.style.border = "none";
+    content.style.boxShadow = "none";
+    document.querySelector(".content").style.maxWidth = "950px";
+  }, 500);
   // loop para inserir o nome de cada cavalo
   for (let index = 0; index < quantidade; index++) {
     let nomeFormatado = nomesDigitados[index].trim();
@@ -137,19 +158,47 @@ function volta() {
 
   // loop para sortear o tempo de cada cavalo em cada volta e calcular o tempo total
   for (let j = 0; j < qtdvoltas; j++) {
-    mensagem += `<br><br>Volta ${j + 1}<br> `;
+    mensagem += `<div class="volta">
+                    <h3>🏇 Volta ${j + 1}</h3>`;
 
     for (let index = 0; index < listacavalos.length; index++) {
       let cavaloAtual = listacavalos[index];
 
       let temposorteado = sortearvolta();
       listacavalos[index].total += Number(temposorteado);
-
-      mensagem += ` Cavalo: ${cavaloAtual.nome} | tempo total: ${cavaloAtual.total.toFixed(1)}<br>`;
     }
+      // mensagem += `
+      //   ${cavaloAtual.nome} percorreu a volta em ${temposorteado.toFixed(1)}s
+      //   (Total: ${cavaloAtual.total.toFixed(1)}s)<br>
+      //   `;
+        let ranking = [];
+        for (let i = 0; i < listacavalos.length; i++) {
+          ranking.push(listacavalos[i]);
+        }
+      
+      
+      ranking.sort(function(a, b) {
+      return a.total - b.total;
+      });
+      for (let i = 0; i < 3 && i < ranking.length; i++) {
+        let posicao = "";
+        if (i == 0) {
+          posicao = "🥇";
+        } else if (i == 1) {
+          posicao = "🥈";
+        } else if (i == 2) {
+          posicao = "🥉";
+        } else {
+          posicao = `${i + 1}º`;
+        }
+        mensagem += `
+          <p>${posicao} ${ranking[i].nome} - ${ranking[i].total.toFixed(1)}s</p>
+        `;
+      }
+      mensagem += `</div>`;
   }
 
-  div_mensagem.innerHTML = `${mensagem}`;
+  div_corrida.innerHTML = `${mensagem}`;
 
   btn_largada.style.display = "none";
   btn_podio.style.display = "block";
@@ -163,6 +212,7 @@ function podio() {
 
 // função para carregar os dados dos cavalos do sessionStorage, calcular o pódio e mostrar a mensagem final
 function carregarPlacar() {
+  btn_pod.style.display = "none";
   let dadosSalvos = sessionStorage.getItem("RANKING_CAVALOS");
   let mensagemPodio = "";
 
@@ -200,7 +250,6 @@ function carregarPlacar() {
         cavaloAtual != segundo &&
         (terceiro == null || cavaloAtual.total < terceiro.total)
       ) {
-        third = cavaloAtual;
         terceiro = cavaloAtual;
       }
     }
@@ -208,7 +257,9 @@ function carregarPlacar() {
     if (terceiro == null) {
       terceiro = { nome: "Ninguém", total: 0 };
     }
-
+    if (segundo == null) {
+      segundo = { nome: "Ninguém", total: 0 };
+    }
     mensagemPodio = `
     <h2>🏁 PÓDIO FINAL 🏁</h2><br>
     1° Lugar - 🥇 ${primeiro.nome}, tempo: ${primeiro.total.toFixed(1)}s <br>
