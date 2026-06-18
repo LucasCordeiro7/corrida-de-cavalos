@@ -1,0 +1,113 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Serif+Display:ital,wght@0,100..900;1,100..900&display=swap");
+
+:root {
+  --creme-claro: #c8c8b7;
+  --bege-medio: #a49575;
+  --marrom-escuro: #271d11;
+  --verde-garrafa: #0c2812;
+  --marrom-terroso: #78522b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+a,
+ul,
+li {
+  text-decoration: none;
+  color: inherit;
+}
+
+body {
+  font-family: "Noto Serif Display", serif;
+  font-style: italic;
+  color: var(--creme-claro);
+  min-height: 100vh;
+  background-color: var(--marrom-escuro);
+  position: relative;
+  overflow-x: hidden;
+}
+
+#video-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -3;
+}
+
+.video-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(12, 25, 18, 0.55);
+  z-index: -1;
+}
+
+header {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  background: transparent;
+}
+
+.navbar {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 40px;
+}
+
+.nav-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  list-style: none;
+  width: 100%;
+}
+
+.nav-links .nav-logo {
+  flex: 0 0 auto;
+  padding: 0 40px;
+}
+
+.nav-links a {
+  font-family: "Montserrat", sans-serif;
+  color: var(--creme-claro);
+  font-weight: 500;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.nav-logo img {
+  height: 75px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.main-content {
+  position: relative;
+  z-index: 10;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background-color: transparent;
+}

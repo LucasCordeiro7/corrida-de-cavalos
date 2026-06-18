@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="../CSS/turfe.css">
+  <script src="../JS/main.js"></script>
+
+  <title>Corrida | Royal Turf</title>
+</head>
+
+<body>
+  <video autoplay muted loop id="video-bg">
+    <source src="https://drive.google.com/uc?export=download&id=1oH3q4wbSpEqi9bl1-ZqtpWlm-2KutiYq" type="video/mp4">
+  </video>
+
+  <div class="video-overlay"></div>
+
+  <header>
+    <nav class="navbar">
+
+      <ul class="nav-links">
+        <li><a href="../HTML/index.html" class="active">Tela Inicial</a></li>
+        <li><a href="../HTML/placar.html">Placar</a></li>
+        <div class="nav-logo">
+          <img src="../Assets/logo-trans.png" alt="MyBrand">
+        </div>
+        <li><a href="#">Apostar</a></li>
+        <li><a href="../HTML/turfe.html">Correr</a></li>
+      </ul>
+    </nav>
+
+  </header>
+
+  <main class="main-content">
+    <div class="content">
+      <div id="form">
+        <div class="form-group">
+          <p>Quantidade de cavalos:</p>
+          <select id="sel">
+            <option value="#">Selecione uma opção...</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+          </select>
+
+          <p>Insira o nome dos cavalos que vão participar da corrida conforme a quantidade informada acima:</p>
+          <input type="text" id="ipt_nome" placeholder="Ex: Pé de Pano, Wellington, José..." />
+
+          <p>Insira a quantidade de voltas que vai acontecer a corrida</p>
+          <input type="text" id="ipt_voltas" />
+        </div>
+
+        <button type="button" onclick="volta()" id="btn_largada" style="display: block;">Dar a Largada</button>
+        <button type="button" onclick="podio()" id="btn_podio" style="display: none;">Ver o Pódio</button>
+      </div>
+
+      <div id="div_mensagem"></div>
+    </div>
+
+  </main>
+</body>
+
+</html>

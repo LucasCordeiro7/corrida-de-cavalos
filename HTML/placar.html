@@ -1,0 +1,47 @@
+<!-- Aqui é a tela do pódio-->
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="../CSS/turfe.css">
+    <script src="../JS/main.js"></script>
+
+    <title>Corrida | Royal Turf</title>
+</head>
+
+<body>
+    <video autoplay muted loop id="video-bg">
+        <source src="../Assets/video-podio.mp4" type="video/mp4">
+    </video>
+
+    <div class="video-overlay"></div>
+
+    <header>
+        <nav class="navbar">
+
+            <ul class="nav-links">
+                <li><a href="../HTML/index.html" class="active">Tela Inicial</a></li>
+                <li><a href="../HTML/placar.html">Placar</a></li>
+                <div class="nav-logo">
+                    <img src="../Assets/logo-trans.png" alt="MyBrand">
+                </div>
+                <li><a href="#">Apostar</a></li>
+                <li><a href="../HTML/turfe.html">Correr</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main>
+        <button type="button" onclick="carregarPlacar()">
+            ver podio
+        </button>
+
+        <div id="div_mensagem"></div>
+    </main>
+
+</body>
+</html>
